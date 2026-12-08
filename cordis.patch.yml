@@ -1,0 +1,21 @@
+# dsh-billing-center — bundle patch
+#
+# DSH 启动时按 bundle 层栈叠加各插件的 patch。这一行把插件挂进组合；
+# 通过官方通道安装（`dsh plugin --profile <name> add dsh-billing-center`）时，
+# `dsh.bundle.patch` 会自动把本行并入，profile 的 cordis.patch.yml 不必手改。
+#
+# 可选配置（全部有默认值，不写也能用）：
+#   config:
+#     rechargeUrl: https://platform.deepseek.com/top_up   # 写 {amount} 会把所选金额替进去
+#     rechargePresets: [10, 50, 100, 200, 500]
+#     balanceTtlMs: 30000          # 余额缓存时长
+#     clientVersion: 0.2.1-rc.3    # 平台账号请求头里的客户端版本
+#     locale: zh-CN
+#     prices:                      # 覆盖内置价目表（元/百万 token，[谷价, 峰价]）
+#       some-model:
+#         hit: [0.02, 0.04]
+#         miss: [1, 2]
+#         out: [4, 8]
+- insert:
+    - id: billing-center
+      name: dsh-billing-center

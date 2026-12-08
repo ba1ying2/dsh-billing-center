@@ -1,0 +1,75 @@
+{
+  "name": "dsh-billing-center",
+  "version": "1.3.0",
+  "description": "余额、当前会话花费、一步充值（官方二维码）、峰时使用开关：会话标题栏胶囊 + 底部状态条 + 详情面板。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "billing",
+    "balance",
+    "usage",
+    "spend",
+    "peak",
+    "off-peak",
+    "recharge",
+    "top-up",
+    "qrcode"
+  ],
+  "author": "YG",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.15",
+    "dsh": ">=0.2.1-rc.1 <0.3.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.5"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    },
+    "manifestVersion": 1
+  },
+  "icon": "./icon.svg",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ba1ying2/dsh-billing-center.git"
+  },
+  "homepage": "https://github.com/ba1ying2/dsh-billing-center#readme",
+  "bugs": {
+    "url": "https://github.com/ba1ying2/dsh-billing-center/issues"
+  }
+}
